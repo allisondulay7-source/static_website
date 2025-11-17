@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Baler, Aurora | History & Heritage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary-red: #d32f2f;
+            --dark-red: #b71c1c;
+            --light-red: #ffebee;
+            --accent-red: #f44336;
+            --white: #ffffff;
+            --light-gray: #f5f5f5;
+            --dark-gray: #333333;
+            --text-gray: #555555;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            color: var(--dark-gray);
+            line-height: 1.6;
+            background-color: var(--white);
+            overflow-x: hidden;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 80px 0;
+        }
+
+        h1, h2, h3, h4 {
+            margin-bottom: 20px;
+            line-height: 1.3;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+        }
+
+        h2 {
+            font-size: 2.5rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        h3 {
+            font-size: 1.5rem;
+            font-weight: 600;
+        }
+
+        p {
+            margin-bottom: 20px;
+            color: var(--text-gray);
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background-color: var(--primary-red);
+            color: var(--white);
+            border: none;
+            border-radius: 30px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background-color: var(--dark-red);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(211, 47, 47, 0.2);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border: 2px solid var(--primary-red);
+            color: var(--white);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary-red);
+            color: var(--white);
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--primary-red);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+
+        .nav-links li {
+            margin-left: 30px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark-gray);
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .menu-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark-gray);
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(211, 47, 47, 0.7), rgba(183, 28, 28, 0.7)), 
+                        url('images/baler.jpg');
+            background-size: cover;
+            background-position: center;
+            padding: 180px 0 100px;
+            text-align: center;
+            color: var(--white);
+        }
+
+        .hero h1 {
+            color: var(--white);
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
+            color: var(--white);
+        }
+
+        .hero-btns {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        /* Timeline Section */
+        .timeline {
+            background-color: var(--light-gray);
+            position: relative;
+        }
+
+        .timeline-container {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline-container::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background-color: var(--primary-red);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-end;
+            padding-right: 30px;
+            position: relative;
+            margin: 40px 0;
+            width: 50%;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .timeline-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .timeline-item:nth-child(even) {
+            align-self: flex-end;
+            justify-content: flex-start;
+            padding-left: 30px;
+            padding-right: 0;
+            left: 50%;
+        }
+
+        .timeline-content {
+            background-color: var(--white);
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            width: 100%;
+            position: relative;
+        }
+
+        .timeline-content::before {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            right: -10px;
+            top: 50%;
+            transform: translateY(-50%) rotate(45deg);
+            background-color: var(--white);
+        }
+
+        .timeline-item:nth-child(even) .timeline-content::before {
+            right: auto;
+            left: -10px;
+        }
+
+        .timeline-date {
+            font-weight: 700;
+            color: var(--primary-red);
+            margin-bottom: 10px;
+        }
+
+        .timeline-content h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Historical Sites Section */
+        .sites-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .site-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            transition: transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .site-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .site-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .site-image {
+            height: 250px;
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            align-items: flex-end;
+            position: relative;
+        }
+
+        .site-image::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+        }
+
+        .site-name {
+            padding: 15px 20px;
+            color: white;
+            font-size: 1.5rem;
+            font-weight: 600;
+            z-index: 2;
+            position: relative;
+            width: 100%;
+        }
+
+        .site-content {
+            padding: 30px;
+        }
+
+        .site-content h3 {
+            margin-bottom: 15px;
+        }
+
+        /* Culture Section */
+        .culture {
+            background-color: var(--light-red);
+        }
+
+        .culture-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .culture-card {
+            background-color: var(--white);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            text-align: center;
+            transition: transform 0.3s ease;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .culture-card.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .culture-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .culture-image {
+            height: 200px;
+            background-color: var(--light-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-red);
+            font-size: 4rem;
+        }
+
+        /* Culture Image Overlay */
+        .culture-image {
+            position: relative;
+            background-color: var(--light-red);
+        }
+
+        .culture-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(211, 47, 47, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            transition: all 0.3s ease;
+        }
+
+        .culture-card:hover .culture-overlay {
+            background: rgba(183, 28, 28, 0.8);
+            transform: scale(1.05);
+        }
+
+        .culture-content {
+            padding: 25px;
+        }
+
+        .culture-content h3 {
+            margin-bottom: 10px;
+        }
+
+        /* Surfing Section */
+        .surfing {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.9)), 
+                        url('images/surfimg.jpeg');
+            background-size: cover;
+            background-position: center;
+        }
+
+        .surfing-content {
+            max-width: 800px;
+            margin: 0 auto;
+            text-align: center;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease;
+        }
+
+        .surfing-content.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            height: 250px;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+            background-color: var(--light-red);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-red);
+            font-weight: 600;
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.6s ease;
+        }
+
+        .gallery-item.animate {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .gallery-item {
+            position: relative;
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(transparent, rgba(0,0,0,0.7));
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-weight: 600;
+            font-size: 1.2rem;
+        }
+
+        /* CTA Section */
+        .cta {
+            background: linear-gradient(135deg, var(--primary-red) 0%, var(--dark-red) 100%);
+            color: var(--white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .cta h2 {
+            color: var(--white);
+        }
+
+        .cta p {
+            color: var(--white);
+            max-width: 700px;
+            margin: 0 auto 30px;
+        }
+
+        .cta .btn {
+            background-color: var(--white);
+            color: var(--primary-red);
+        }
+
+        .cta .btn:hover {
+            background-color: var(--light-gray);
+        }
+
+        /* Footer */
+        footer {
+            background-color: var(--dark-gray);
+            color: var(--white);
+            padding: 70px 0 20px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 40px;
+            margin-bottom: 50px;
+        }
+
+        .footer-column h3 {
+            color: var(--white);
+            margin-bottom: 25px;
+            font-size: 1.3rem;
+        }
+
+        .footer-links {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 15px;
+        }
+
+        .footer-links a {
+            color: #aaa;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: var(--primary-red);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+        }
+
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: var(--white);
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .social-links a:hover {
+            background-color: var(--primary-red);
+            transform: translateY(-3px);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #aaa;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1200px) {
+            .container {
+                width: 95%;
+            }
+        }
+
+        @media (max-width: 992px) {
+            h1 {
+                font-size: 2.8rem;
+            }
+            
+            h2 {
+                font-size: 2.2rem;
+            }
+            
+            .timeline-container::before {
+                left: 30px;
+            }
+            
+            .timeline-item {
+                width: 100%;
+                padding-left: 70px;
+                padding-right: 0;
+                justify-content: flex-start;
+            }
+            
+            .timeline-item:nth-child(even) {
+                left: 0;
+                justify-content: flex-start;
+            }
+            
+            .timeline-content::before {
+                left: -10px;
+                right: auto;
+            }
+            
+            .hero-btns {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .menu-toggle {
+                display: block;
+            }
+            
+            .nav-links {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 100%;
+                flex-direction: column;
+                background-color: var(--white);
+                text-align: center;
+                transition: 0.3s;
+                box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+                padding: 20px 0;
+                z-index: 999;
+            }
+            
+            .nav-links.active {
+                left: 0;
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .hero-btns {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .hero-btns .btn {
+                width: 80%;
+                margin-bottom: 10px;
+            }
+            
+            .timeline-container::before {
+                left: 20px;
+            }
+            
+            .timeline-item {
+                padding-left: 50px;
+            }
+            
+            .timeline-content {
+                padding: 20px;
+            }
+            
+            .sites-grid, .culture-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 30px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            h1 {
+                font-size: 2.2rem;
+            }
+            
+            h2 {
+                font-size: 1.8rem;
+                margin-bottom: 30px;
+            }
+            
+            h3 {
+                font-size: 1.3rem;
+            }
+            
+            section {
+                padding: 60px 0;
+            }
+            
+            .hero {
+                padding: 150px 0 80px;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .container {
+                padding: 0 15px;
+            }
+            
+            .btn {
+                padding: 10px 25px;
+                font-size: 0.9rem;
+            }
+            
+            .site-content, .culture-content {
+                padding: 20px;
+            }
+            
+            .timeline-content::before {
+                width: 15px;
+                height: 15px;
+                left: -8px;
+            }
+            
+            .gallery-item {
+                height: 200px;
+            }
+        }
+
+        @media (max-width: 400px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+            
+            h2 {
+                font-size: 1.5rem;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .hero-btns .btn {
+                width: 100%;
+            }
+            
+            .site-image, .gallery-item {
+                height: 180px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav class="navbar">
+                <a href="#" class="logo"><i class="fas fa-landmark"></i> Baler History</a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#timeline">Timeline</a></li>
+                    <li><a href="#sites">Historical Sites</a></li>
+                    <li><a href="#culture">Culture</a></li>
+                    <li><a href="#surfing">Surfing</a></li>
+                    <li><a href="#visit" class="btn">Visit Baler</a></li>
+                </ul>
+                <div class="menu-toggle">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="container">
+            <h1>Baler, Aurora: Where History Meets The Waves</h1>
+            <p>Discover the rich history, cultural heritage, and natural beauty of Baler - from the historic Siege of Baler to its world-class surfing destinations.</p>
+            <div class="hero-btns">
+                <a href="#timeline" class="btn">Explore History</a>
+                <a href="#surfing" class="btn btn-outline">Surfing Capital</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Timeline Section -->
+    <section class="timeline" id="timeline">
+        <div class="container">
+            <h2>Historical Timeline of Baler</h2>
+            <div class="timeline-container">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1572</div>
+                        <h3>Spanish Discovery</h3>
+                        <p>Spanish explorer Juan de Salcedo discovered the area that would become Baler during his expedition along the Pacific coast.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1609</div>
+                        <h3>Franciscan Mission</h3>
+                        <p>Franciscan missionaries established Baler as a mission settlement, building the first church and converting the indigenous Dumagat people.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1898-1899</div>
+                        <h3>Siege of Baler</h3>
+                        <p>A group of 54 Spanish soldiers held out in Baler Church for 337 days during the Philippine Revolution, unaware that Spain had already surrendered.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1901</div>
+                        <h3>Birth of Manuel L. Quezon</h3>
+                        <p>Future Philippine President Manuel L. Quezon was born in Baler. He would become the first Filipino to head a government of the entire Philippines.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">1970s</div>
+                        <h3>Surfing Discovery</h3>
+                        <p>American soldiers stationed at the Baler Air Station discovered the perfect waves, putting Baler on the map as a surfing destination.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <div class="timeline-date">Present</div>
+                        <h3>Tourism Hub</h3>
+                        <p>Baler has transformed into a major tourism destination, known for its surfing spots, historical significance, and natural attractions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Historical Sites Section -->
+    <section id="sites">
+        <div class="container">
+            <h2>Historical Landmarks</h2>
+            <div class="sites-grid">
+                <div class="site-card">
+                    <div class="site-image" style="background-image: url('images/san_luis.webp');">
+                        <div class="site-name">Baler Church</div>
+                    </div>
+                    <div class="site-content">
+                        <h3>San Luis Obispo de Tolosa Church</h3>
+                        <p>The site of the famous Siege of Baler where Spanish soldiers held out for almost a year. The current church structure dates back to 1931 and stands as a testament to Baler's rich colonial history.</p>
+                    </div>
+                </div>
+                <div class="site-card">
+                    <div class="site-image" style="background-image: url('images/maxresdefault.jpg');">
+                        <div class="site-name">Museo de Baler</div>
+                    </div>
+                    <div class="site-content">
+                        <h3>Museo de Baler</h3>
+                        <p>Historical museum showcasing artifacts, photographs, and documents related to Baler's rich history and cultural heritage. The museum provides insights into the Siege of Baler and the life of President Manuel L. Quezon.</p>
+                    </div>
+                </div>
+                <div class="site-card">
+                    <div class="site-image" style="background-image: url('images/manuel.jpeg');">
+                        <div class="site-name">Quezon Memorial</div>
+                    </div>
+                    <div class="site-content">
+                        <h3>Quezon Memorial Park</h3>
+                        <p>Dedicated to President Manuel L. Quezon, featuring a replica of his ancestral home and historical markers about his life and legacy. The park serves as a tribute to Baler's most famous son and his contributions to Philippine independence.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Culture Section -->
+    <section class="culture" id="culture">
+        <div class="container">
+            <h2>Cultural Heritage</h2>
+            <div class="culture-grid">
+                <div class="culture-card">
+                    <div class="culture-image">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="culture-content">
+                        <h3>Dumagat Tribe</h3>
+                        <p>The indigenous Dumagat people have inhabited the Baler area for centuries, maintaining traditional practices and knowledge of the land.</p>
+                    </div>
+                </div>
+                <div class="culture-card">
+                    <div class="culture-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="culture-content">
+                        <h3>Local Cuisine</h3>
+                        <p>Baler is known for its unique culinary traditions, including fresh seafood dishes and local delicacies like "tinolang isda" and "pako" salad.</p>
+                    </div>
+                </div>
+                <div class="culture-card">
+                    <div class="culture-image">
+                        <i class="fas fa-music"></i>
+                    </div>
+                    <div class="culture-content">
+                        <h3>Festivals</h3>
+                        <p>The "Sinandila" Festival celebrates Baler's history and culture with street dancing, cultural presentations, and historical reenactments.</p>
+                    </div>
+                </div>
+                <div class="culture-card">
+                    <div class="culture-image">
+                        <i class="fas fa-monument"></i>
+                    </div>
+                    <div class="culture-content">
+                        <h3>Historical Reenactments</h3>
+                        <p>Annual reenactments of the Siege of Baler help preserve the memory of this important historical event for future generations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Surfing Section -->
+    <section class="surfing" id="surfing">
+        <div class="container">
+            <div class="surfing-content">
+                <h2>Surfing Capital of the Philippines</h2>
+                <p>Baler is renowned for its consistent waves, making it a premier surfing destination in the Philippines. The surfing culture began in the 1970s when American soldiers discovered the perfect waves at Sabang Beach.</p>
+                <p>Today, Baler hosts numerous national and international surfing competitions and has become a hub for surf enthusiasts from around the world.</p>
+                <a href="#" class="btn">Learn About Surfing</a>
+            </div>
+        </div>
+    </section>
+
+       <!-- Gallery Section -->
+    <section id="gallery">
+        <div class="container">
+            <h2>Baler Through The Years</h2>
+            <div class="gallery-grid">
+                <div class="gallery-item" style="background-image: url('images/church3.jpg'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Siege of Baler Painting
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/old.jpg'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Old Baler Church
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/manuel.jpeg'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Manuel L. Quezon
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/trad.webp'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Traditional House
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/sabang.jpg'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Sabang Beach
+                    </div>
+                </div>
+                <div class="gallery-item" style="background-image: url('images/Baler-Aurora.jpg'); background-size: cover; background-position: center;">
+                    <div class="gallery-overlay">
+                        Baler Landscapes
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta" id="visit">
+        <div class="container">
+            <h2>Experience Baler's Rich Heritage</h2>
+            <p>Walk through historical sites, ride the famous waves, and immerse yourself in the unique culture of Baler, Aurora. Plan your visit to this historical and natural wonder.</p>
+            <a href="#" class="btn">Plan Your Visit</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>Baler History</h3>
+                    <p>Preserving and sharing the rich historical heritage of Baler, Aurora for future generations.</p>
+                    <div class="social-links">
+                        <a href="https://www.facebook.com/thisisbalerph"><i class="fab fa-facebook-f"></i></a>
+                        <a href=""><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#timeline">Timeline</a></li>
+                        <li><a href="#sites">Historical Sites</a></li>
+                        <li><a href="#culture">Culture</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Resources</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Historical Documents</a></li>
+                        <li><a href="#">Photo Archives</a></li>
+                        <li><a href="#">Research Papers</a></li>
+                        <li><a href="#">Educational Materials</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h3>Contact</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Baler, Aurora, Philippines</li>
+                        <li><i class="fas fa-phone"></i> +63 (042) 209-1234</li>
+                        <li><i class="fas fa-envelope"></i> info@balerhistory.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Baler History. All rights reserved. | In partnership with Aurora Provincial Tourism Office</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        document.querySelector('.menu-toggle').addEventListener('click', function() {
+            document.querySelector('.nav-links').classList.toggle('active');
+            this.querySelector('i').classList.toggle('fa-bars');
+            this.querySelector('i').classList.toggle('fa-times');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                document.querySelector('.nav-links').classList.remove('active');
+                document.querySelector('.menu-toggle i').classList.remove('fa-times');
+                document.querySelector('.menu-toggle i').classList.add('fa-bars');
+            });
+        });
+
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                
+                const targetId = this.getAttribute('href');
+                if(targetId === '#') return;
+                
+                const targetElement = document.querySelector(targetId);
+                if(targetElement) {
+                    window.scrollTo({
+                        top: targetElement.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Scroll animation using Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        }, observerOptions);
+
+        // Observe all elements that should animate on scroll
+        document.querySelectorAll('.timeline-item, .site-card, .culture-card, .gallery-item, .surfing-content').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
